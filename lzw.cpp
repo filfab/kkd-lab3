@@ -663,8 +663,8 @@ void decompressFile(const string& inputName,
 
     vector<uint8_t> result = LZWDecode(codes);
 
-    // if (result.size() != originalSize)
-    //     throw runtime_error("Nieprawidlowa dlugosc odtworzonego pliku.");
+    if (result.size() != originalSize)
+        throw runtime_error("Nieprawidlowa dlugosc odtworzonego pliku.");
 
     ofstream output(outputName, ios::binary);
 
